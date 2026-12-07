@@ -5,37 +5,38 @@ import { Logo } from "@/components/Logo";
 import { SITE, NAV_LINKS, NETWORK_LINKS, SISTER } from "@/lib/site";
 import { LANDINGS } from "@/lib/landings";
 
-const linkCls = "group inline-flex items-center gap-1 text-sm text-[color:var(--muted)] transition-colors hover:text-[color:var(--fg)]";
-const arrow = <ArrowUpRight className="h-3.5 w-3.5 -translate-x-1 opacity-0 transition-all group-hover:translate-x-0 group-hover:opacity-100" />;
+const linkCls = "group inline-flex items-center gap-1 text-[14px] text-[color:var(--muted)] transition-colors hover:text-[color:var(--fg)]";
+const arrow = <ArrowUpRight className="h-3.5 w-3.5 opacity-40 transition-all group-hover:-translate-y-0.5 group-hover:opacity-100" />;
 
 export function Footer() {
   const tools = [...NAV_LINKS.map((l) => ({ label: l.label, href: l.href })), ...LANDINGS.filter((l) => l.kind === "use").map((l) => ({ label: l.menu, href: `/${l.slug}/` }))];
   const langs = LANDINGS.filter((l) => l.kind === "language").map((l) => ({ label: l.menu, href: `/${l.slug}/` }));
   return (
-    <footer className="no-print relative z-10 mt-12 w-full border-t border-[color:var(--border)] bg-[color:var(--bg-alt)]">
-      <div className="wrap pb-8 pt-14">
-        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1fr]">
-          <div className="max-w-sm sm:col-span-2 lg:col-span-1">
+    <footer className="no-print relative z-10 mt-12 w-full bg-white">
+      <div className="wrap pb-8">
+        <div className="rule-double" />
+        <div className="grid gap-10 pt-12 sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1fr] lg:gap-0">
+          <div className="max-w-sm sm:col-span-2 lg:col-span-1 lg:pr-10">
             <a href="/" aria-label="Audio to Text home">
               <Logo />
             </a>
-            <p className="mt-4 text-sm leading-relaxed text-[color:var(--muted)]">
+            <p className="mt-5 text-[14px] leading-relaxed text-[color:var(--muted)]">
               Turn audio and video into text with the time of every line. Tamil, Tanglish, English, Hindi and more. Free, private, and it all runs in your browser.
             </p>
-            <div className="mt-5 flex flex-wrap gap-2">
-              <span className="chip">
-                <ShieldCheck className="h-3.5 w-3.5 text-emerald-500" /> No uploads to us
-              </span>
-              <span className="chip">
+            <ul className="mt-5 border-t border-[color:var(--border)] text-[13px] font-medium">
+              <li className="flex items-center gap-2 border-b border-[color:var(--border)] py-2">
+                <ShieldCheck className="h-3.5 w-3.5 text-emerald-600" /> No uploads to us
+              </li>
+              <li className="flex items-center gap-2 border-b border-[color:var(--border)] py-2">
                 <Lock className="h-3.5 w-3.5 text-[color:var(--accent)]" /> No sign-up
-              </span>
-            </div>
+              </li>
+            </ul>
           </div>
 
           <FooterCol title="Tools" links={tools} />
           <FooterCol title="By language" links={langs} />
 
-          <div>
+          <div className="lg:border-l lg:border-[color:var(--border)] lg:pl-8">
             <h3 className="label !text-[color:var(--fg)]">Get in touch</h3>
             <ul className="mt-4 space-y-2.5">
               <li>
@@ -73,13 +74,13 @@ export function Footer() {
         </div>
 
         {/* CodeLove network, same as every CodeLove site */}
-        <div className="mt-12 grid gap-10 border-t border-[color:var(--border)] pt-8 lg:grid-cols-[1fr_auto] lg:items-start">
+        <div className="mt-12 grid gap-10 border-t border-[color:var(--ink)] pt-8 lg:grid-cols-[1fr_auto] lg:items-start">
           <nav aria-label="CodeLove network">
             <h3 className="label !text-[color:var(--fg)]">CodeLove network</h3>
-            <ul className="mt-4 grid grid-cols-2 gap-x-6 gap-y-2.5 sm:grid-cols-3 lg:grid-cols-4">
+            <ul className="mt-4 grid grid-cols-2 gap-x-6 sm:grid-cols-3 lg:grid-cols-4">
               {NETWORK_LINKS.map((l) => (
-                <li key={l.href}>
-                  <a href={l.href} title={l.title} target="_blank" rel="noopener" className={linkCls}>
+                <li key={l.href} className="border-b border-dotted border-[color:var(--border-strong)] py-1.5">
+                  <a href={l.href} title={l.title} target="_blank" rel="noopener" className={`${linkCls} !text-[13.5px]`}>
                     {l.label}
                   </a>
                 </li>
@@ -91,19 +92,19 @@ export function Footer() {
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src="/codelove/codelove-footer-on-light.png" alt="CodeLove" width={704} height={144} loading="lazy" className="h-12 w-auto" />
             </a>
-            <p className="mt-4 text-sm leading-relaxed text-[color:var(--muted)]">CodeLove makes free web tools, apps and games for creators, students and developers — simple to use, no hidden fees.</p>
+            <p className="mt-4 text-[14px] leading-relaxed text-[color:var(--muted)]">CodeLove makes free web tools, apps and games for creators, students and developers — simple to use, no hidden fees.</p>
           </div>
         </div>
 
-        <div className="mt-8 flex flex-col items-center justify-between gap-4 border-t border-[color:var(--border)] pt-6 text-sm text-[color:var(--muted)] sm:flex-row">
+        <div className="mt-8 flex flex-col items-center justify-between gap-4 border-t border-[color:var(--border)] pt-6 text-[13px] text-[color:var(--muted)] sm:flex-row">
           <p className="inline-flex flex-wrap items-center justify-center gap-x-3 gap-y-1">
             <span>
               © {new Date().getFullYear()} {SITE.name}. All rights reserved.
             </span>
-            <a href="/privacy/" className="transition-colors hover:text-[color:var(--fg)]">
+            <a href="/privacy/" className="ulink transition-colors hover:text-[color:var(--fg)]">
               Privacy
             </a>
-            <a href="/terms/" className="transition-colors hover:text-[color:var(--fg)]">
+            <a href="/terms/" className="ulink transition-colors hover:text-[color:var(--fg)]">
               Terms
             </a>
           </p>
@@ -127,7 +128,7 @@ export function Footer() {
 
 function FooterCol({ title, links }: { title: string; links: readonly { label: string; href: string }[] }) {
   return (
-    <div>
+    <div className="lg:border-l lg:border-[color:var(--border)] lg:pl-8">
       <h3 className="label !text-[color:var(--fg)]">{title}</h3>
       <ul className="mt-4 space-y-2.5">
         {links.map((l) => (

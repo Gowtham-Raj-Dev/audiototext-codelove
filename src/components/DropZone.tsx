@@ -44,18 +44,18 @@ export function DropZone({ onFile, accept = "audio/*,video/*,.opus,.ogg,.amr,.mk
     >
       <div className="dropzone-dash" />
       <div className="relative flex flex-col items-center">
-        <span className="animate-float relative flex h-16 w-16 items-center justify-center rounded-2xl bg-[color:var(--accent)] text-white shadow-[0_18px_40px_-16px_var(--accent)]">
-          <UploadCloud className="h-7 w-7" />
+        <span className="animate-float relative flex h-14 w-14 items-center justify-center rounded-[5px] border border-[color:var(--accent)] bg-white text-[color:var(--accent)]">
+          <UploadCloud className="h-6 w-6" />
         </span>
-        <h2 className="mt-6 text-[21px] font-bold tracking-tight sm:text-[25px]">{title}</h2>
-        <p className="mt-2 max-w-md text-[14px] leading-relaxed text-[color:var(--muted)]">{subtitle}</p>
+        <h2 className="mt-6 bg-white px-2 text-[30px] leading-tight sm:text-[38px]">{title}</h2>
+        <p className="mt-2 max-w-md bg-white/85 px-2 text-[14.5px] leading-relaxed text-[color:var(--muted)]">{subtitle}</p>
         <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
           <button type="button" className="btn btn-primary h-12 px-6 text-[15px]" onClick={() => input.current?.click()}>
             <UploadCloud className="h-4 w-4" /> Choose a file
           </button>
           {record ? <RecordButton onFile={take} /> : null}
         </div>
-        <p className="mt-5 text-[12px] text-[color:var(--subtle)]">{formats}</p>
+        <p className="mt-5 bg-white px-2 font-mono text-[11px] tracking-[0.02em] text-[color:var(--subtle)]">{formats}</p>
         {err ? <p className="animate-fade-in mt-2 text-[13px] font-medium text-red-600">{err}</p> : null}
       </div>
       <input

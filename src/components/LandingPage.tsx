@@ -26,15 +26,18 @@ export function LandingPage({ slug }: { slug: string }) {
         <Prose sections={l.sections} />
         <FaqSection faqs={l.faqs} />
         <section className="py-10">
-          <Reveal>
-            <h2 className="text-center text-[22px] font-extrabold">More free tools</h2>
-            <div className="mt-6 flex flex-wrap justify-center gap-2">
+          <Reveal className="grid gap-x-12 gap-y-6 border-t border-[color:var(--ink)] pt-5 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)]">
+            <h2 className="text-[30px] leading-tight sm:text-[36px]">More free tools</h2>
+            <ul className="index-links grid grid-cols-1 gap-x-8 sm:grid-cols-2 lg:grid-cols-3">
               {[{ slug: "", menu: "Audio to text" }, { slug: "video-to-text", menu: "Video to text" }, { slug: "extract-audio-from-video", menu: "Extract audio from video" }, ...related].map((x) => (
-                <a key={x.slug} href={`/${x.slug ? `${x.slug}/` : ""}`} className="rounded-full border border-[color:var(--border)] px-3.5 py-1.5 text-[13px] font-medium text-[color:var(--muted)] transition-colors hover:border-[color:var(--accent-line)] hover:text-[color:var(--accent)]">
-                  {x.menu}
-                </a>
+                <li key={x.slug} className="border-b border-[color:var(--border)]">
+                  <a href={`/${x.slug ? `${x.slug}/` : ""}`} className="group flex items-center justify-between py-2.5 text-[14px] font-medium transition-colors">
+                    {x.menu}
+                    <span className="font-mono text-[12px] opacity-0 transition-all group-hover:translate-x-0.5 group-hover:opacity-100">→</span>
+                  </a>
+                </li>
               ))}
-            </div>
+            </ul>
           </Reveal>
         </section>
         <SisterCta />

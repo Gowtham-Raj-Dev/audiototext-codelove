@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, JetBrains_Mono, Noto_Sans_Tamil } from "next/font/google";
+import { Instrument_Serif, Inter, JetBrains_Mono, Noto_Sans_Tamil } from "next/font/google";
 import Script from "next/script";
 import "./globals.css";
 import AdSenseScript from "@/components/AdSenseScript";
@@ -15,7 +15,8 @@ import { ADSENSE_CLIENT } from "@/lib/adsense";
 
 const body = Inter({ subsets: ["latin"], variable: "--font-body", display: "swap" });
 const tamil = Noto_Sans_Tamil({ subsets: ["tamil"], variable: "--font-tamil", display: "swap", weight: ["400", "500", "600", "700"] });
-const code = JetBrains_Mono({ subsets: ["latin"], variable: "--font-code", display: "swap", weight: ["500", "600", "700"] });
+const code = JetBrains_Mono({ subsets: ["latin"], variable: "--font-code", display: "swap", weight: ["400", "500", "600", "700"] });
+const display = Instrument_Serif({ subsets: ["latin"], variable: "--font-display-face", display: "swap", weight: "400", style: ["normal", "italic"] });
 
 export const viewport: Viewport = { themeColor: "#ffffff" };
 
@@ -60,7 +61,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${body.variable} ${tamil.variable} ${code.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`${body.variable} ${tamil.variable} ${code.variable} ${display.variable}`} suppressHydrationWarning>
       <head>
         <link rel="sitemap" type="application/xml" href={`${SITE.url}/sitemap.xml`} />
         {/* turns on scroll-reveal animations; without JS everything stays visible */}

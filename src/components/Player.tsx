@@ -76,7 +76,7 @@ export function Player({ url, video, peaks, media, onTime, marks = [] }: Props) 
   const pct = dur ? (time / dur) * 100 : 0;
 
   return (
-    <div className="overflow-hidden rounded-[20px] border border-[color:var(--border)] bg-white">
+    <div className="overflow-hidden rounded-[8px] border border-[color:var(--border-strong)] bg-white">
       {video ? (
         <video ref={media as RefObject<HTMLVideoElement>} src={url} playsInline preload="metadata" className="aspect-video w-full bg-black object-contain" onClick={toggle} />
       ) : (
@@ -106,9 +106,9 @@ export function Player({ url, video, peaks, media, onTime, marks = [] }: Props) 
           <div className="absolute inset-0 overflow-hidden transition-[clip-path] duration-75" style={{ clipPath: `inset(0 ${100 - pct}% 0 0)` }}>
             <Bars peaks={peaks} className="text-[color:var(--accent)]" />
           </div>
-          <div className="absolute bottom-0 top-0 w-[2px] rounded bg-[color:var(--fg)] opacity-80" style={{ left: `${pct}%` }} />
+          <div className="absolute bottom-0 top-0 w-px bg-[color:var(--fg)]" style={{ left: `${pct}%` }} />
           {dur
-            ? marks.map((m, i) => <span key={i} className="absolute -bottom-2 h-1 w-[2px] rounded bg-[color:var(--accent-line)]" style={{ left: `${(m / dur) * 100}%` }} />)
+            ? marks.map((m, i) => <span key={i} className="absolute -bottom-2 h-1.5 w-px bg-[color:var(--accent)]" style={{ left: `${(m / dur) * 100}%` }} />)
             : null}
         </div>
 
@@ -120,7 +120,7 @@ export function Player({ url, video, peaks, media, onTime, marks = [] }: Props) 
             <button
               onClick={toggle}
               aria-label={playing ? "Pause" : "Play"}
-              className="flex h-11 w-11 items-center justify-center rounded-full bg-[color:var(--accent)] text-white shadow-[0_10px_24px_-10px_var(--accent)] transition-transform hover:scale-105 active:scale-95"
+              className="flex h-10 w-10 items-center justify-center rounded-[5px] bg-[color:var(--accent)] text-white transition-colors hover:bg-[color:var(--accent-hover)] active:translate-y-px"
             >
               {playing ? <Pause className="h-5 w-5 fill-current" /> : <Play className="ml-0.5 h-5 w-5 fill-current" />}
             </button>
@@ -128,7 +128,7 @@ export function Player({ url, video, peaks, media, onTime, marks = [] }: Props) 
               <RotateCw className="h-4 w-4" />
             </button>
           </div>
-          <span className="font-mono text-[12.5px] text-[color:var(--muted)]">
+          <span className="font-mono text-[12px] tabular-nums text-[color:var(--muted)]">
             {clock(time)} / {clock(dur)}
           </span>
           <button
@@ -153,7 +153,7 @@ function Bars({ peaks, className }: { peaks: number[] | null; className: string 
   return (
     <div className={`absolute inset-0 flex items-center gap-[2px] ${className}`}>
       {list.map((p, i) => (
-        <span key={i} className="flex-1 rounded-full bg-current" style={{ height: `${Math.max(6, p * 100)}%` }} />
+        <span key={i} className="flex-1 bg-current" style={{ height: `${Math.max(6, p * 100)}%` }} />
       ))}
     </div>
   );

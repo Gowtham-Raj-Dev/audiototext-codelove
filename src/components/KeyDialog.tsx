@@ -79,21 +79,21 @@ export function KeyDialog() {
   };
 
   return (
-    <div className="fixed inset-0 z-[110] flex items-end justify-center bg-black/30 p-0 backdrop-blur-[2px] sm:items-center sm:p-4" onClick={() => setOpen(false)} style={{ animation: "fadeIn 0.2s both" }}>
+    <div className="fixed inset-0 z-[110] flex items-end justify-center bg-[rgba(17,17,19,0.35)] p-0 sm:items-center sm:p-4" onClick={() => setOpen(false)} style={{ animation: "fadeIn 0.2s both" }}>
       <div
         role="dialog"
         aria-modal="true"
         aria-labelledby="key-title"
-        className="panel animate-pop max-h-[92vh] w-full max-w-[520px] overflow-y-auto rounded-b-none p-5 sm:rounded-b-[24px] sm:p-7"
+        className="panel animate-pop max-h-[92vh] w-full max-w-[520px] overflow-y-auto rounded-b-none border-[color:var(--ink)] p-5 sm:rounded-b-[8px] sm:p-7"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-start justify-between gap-3">
           <div className="flex items-center gap-3">
-            <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[color:var(--accent-soft)] text-[color:var(--accent)]">
+            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[5px] border border-[color:var(--accent)] text-[color:var(--accent)]">
               <KeyRound className="h-5 w-5" />
             </span>
             <div>
-              <h2 id="key-title" className="text-[19px] font-bold">Your free Gemini key</h2>
+              <h2 id="key-title" className="text-[28px] leading-tight">Your free Gemini key</h2>
               <p className="text-[13px] text-[color:var(--muted)]">Turns on the most accurate engine. Free from Google.</p>
             </div>
           </div>
@@ -103,7 +103,7 @@ export function KeyDialog() {
         </div>
 
         {saved ? (
-          <div className="mt-5 flex items-center justify-between gap-3 rounded-2xl border border-emerald-200 bg-emerald-50 px-4 py-3">
+          <div className="mt-5 flex items-center justify-between gap-3 rounded-[5px] border border-l-[3px] border-emerald-200 border-l-emerald-600 bg-emerald-50/60 px-4 py-3">
             <span className="flex items-center gap-2 text-[13.5px] font-semibold text-emerald-800">
               <CheckCircle2 className="h-4 w-4" /> Saved: <span className="font-mono font-medium">{maskKey(saved)}</span>
             </span>
@@ -119,10 +119,10 @@ export function KeyDialog() {
           </div>
         ) : null}
 
-        <ol className="mt-6 space-y-3">
+        <ol className="mt-6 border-t border-[color:var(--border)]">
           {STEPS.map((s, i) => (
-            <li key={s.t} className="flex gap-3">
-              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[color:var(--fg)] text-[12px] font-bold text-white">{i + 1}</span>
+            <li key={s.t} className="flex gap-3 border-b border-[color:var(--border)] py-3">
+              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-[3px] border border-[color:var(--ink)] font-mono text-[12px] font-semibold">0{i + 1}</span>
               <span>
                 <span className="block text-[14px] font-semibold">{s.t}</span>
                 <span className="block text-[13px] text-[color:var(--muted)]">{s.d}</span>
@@ -156,7 +156,7 @@ export function KeyDialog() {
         {err ? <p className="animate-fade-in mt-2 text-[13px] font-medium text-red-600">{err}</p> : null}
         {models.length ? <p className="animate-fade-in mt-2 text-[12.5px] text-emerald-700">Key works. Using {models[0]}.</p> : null}
 
-        <p className="mt-5 flex gap-2 rounded-2xl bg-[color:var(--bg-alt)] p-3.5 text-[12.5px] leading-relaxed text-[color:var(--muted)]">
+        <p className="mt-5 flex gap-2 rounded-[5px] border border-dashed border-[color:var(--border-strong)] p-3.5 text-[12.5px] leading-relaxed text-[color:var(--muted)]">
           <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" />
           <span>
             The key is saved only in this browser. Your audio goes straight from your device to Google, never to our server. On Google&apos;s free tier there is a daily limit, and Google may use free-tier data to improve its products.{" "}

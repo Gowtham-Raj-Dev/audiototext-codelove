@@ -66,7 +66,7 @@ export function ExtractAudio() {
       ) : (
         <div className="panel animate-pop p-4 sm:p-6">
           <div className="flex items-center gap-3">
-            <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[color:var(--accent-soft)] text-[color:var(--accent)]">
+            <span className="flex h-12 w-12 items-center justify-center rounded-[5px] border border-[color:var(--accent-line)] text-[color:var(--accent)]">
               <FileVideo className="h-5 w-5" />
             </span>
             <div className="min-w-0 flex-1">
@@ -93,7 +93,7 @@ export function ExtractAudio() {
                   <button
                     key={f.id}
                     onClick={() => setFmt(f.id)}
-                    className={`rounded-xl border px-3 py-2.5 text-left transition-all ${fmt === f.id ? "border-[color:var(--accent)] bg-[color:var(--accent-soft)] shadow-[0_0_0_3px_var(--accent-soft)]" : "border-[color:var(--border)] hover:border-[color:var(--border-strong)]"}`}
+                    className={`rounded-[5px] border px-3 py-2.5 text-left transition-all ${fmt === f.id ? "border-[color:var(--accent)] bg-[color:var(--accent-soft)]" : "border-[color:var(--border-strong)] hover:border-[color:var(--ink)]"}`}
                   >
                     <span className={`block text-[14px] font-bold ${fmt === f.id ? "text-[color:var(--accent)]" : ""}`}>{f.label}</span>
                     <span className="block text-[11px] leading-tight text-[color:var(--subtle)]">{f.note}</span>
@@ -108,7 +108,7 @@ export function ExtractAudio() {
             </div>
           </div>
 
-          {err ? <p className="animate-fade-in mt-4 rounded-xl bg-red-50 p-3 text-[13.5px] text-red-700">{err}</p> : null}
+          {err ? <p className="animate-fade-in mt-4 rounded-[5px] border border-l-[3px] border-red-200 border-l-red-600 bg-red-50/60 p-3 text-[13.5px] text-red-700">{err}</p> : null}
 
           {pct >= 0 ? (
             <div className="mt-6">
@@ -123,7 +123,7 @@ export function ExtractAudio() {
               </div>
             </div>
           ) : out ? (
-            <div className="animate-pop mt-6 rounded-2xl border border-emerald-200 bg-emerald-50/60 p-4">
+            <div className="animate-pop mt-6 rounded-[5px] border border-l-[3px] border-emerald-200 border-l-emerald-600 bg-emerald-50/40 p-4">
               <p className="flex items-center gap-2 text-[14px] font-semibold text-emerald-800">
                 <CheckCircle2 className="h-4 w-4" /> {fmt.toUpperCase()} ready · {bytes(out.blob.size)}
               </p>

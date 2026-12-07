@@ -1,16 +1,19 @@
-import { ArrowUpRight, AudioLines, Clock3, Download, FileVideo, Globe2, KeyRound, Languages, Lock, MousePointerClick, Pencil, Search, ShieldCheck, Sparkles, Upload, Users, Zap } from "lucide-react";
+import { ArrowUpRight, Check, Clock3, Download, FileVideo, KeyRound, Languages, Lock, Minus, MousePointerClick, Pencil, Search, ShieldCheck, Sparkles, Upload, Users, Zap } from "lucide-react";
 import { Reveal } from "@/components/Reveal";
 import { JsonLd } from "@/components/JsonLd";
 import { LANGUAGES } from "@/lib/engine/languages";
 import { LANDINGS, type Faq } from "@/lib/landings";
 import { SISTER } from "@/lib/site";
 
-export function SectionHead({ eyebrow, title, sub }: { eyebrow: string; title: string; sub?: string }) {
+/** Section head set like a newspaper section: ink rule on top, small kicker, big serif title, the note on the right. */
+export function SectionHead({ eyebrow, title, sub, stacked = false }: { eyebrow: string; title: string; sub?: string; stacked?: boolean }) {
   return (
-    <Reveal className="mx-auto max-w-2xl text-center">
-      <p className="eyebrow justify-center">{eyebrow}</p>
-      <h2 className="mt-3 text-[28px] font-extrabold leading-tight sm:text-[38px]">{title}</h2>
-      {sub ? <p className="mt-4 text-[15.5px] leading-relaxed text-[color:var(--muted)]">{sub}</p> : null}
+    <Reveal className={`border-t border-[color:var(--ink)] pt-5 ${stacked ? "" : "grid gap-x-12 gap-y-4 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-end"}`}>
+      <div>
+        <p className="eyebrow">{eyebrow}</p>
+        <h2 className="mt-4 text-[34px] leading-[1.06] sm:text-[46px]">{title}</h2>
+      </div>
+      {sub ? <p className={`text-[15.5px] leading-relaxed text-[color:var(--muted)] ${stacked ? "mt-4" : "lg:pb-2"}`}>{sub}</p> : null}
     </Reveal>
   );
 }
@@ -22,20 +25,25 @@ export function HowItWorks() {
     { icon: MousePointerClick, t: "Read, fix, download", d: "Every line has its time. Click to listen, edit any word, then download TXT, SRT, VTT or Word." },
   ];
   return (
-    <section className="py-20 sm:py-24">
+    <section className="py-16 sm:py-24">
       <SectionHead eyebrow="How it works" title="Three steps. No sign-up." />
-      <div className="mt-12 grid gap-4 md:grid-cols-3">
-        {steps.map((s, i) => (
-          <Reveal key={s.t} delay={i * 0.08} className="card card-lift relative p-6">
-            <span className="absolute right-5 top-5 font-mono text-[40px] font-bold leading-none text-[color:var(--card-alt)]">0{i + 1}</span>
-            <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[color:var(--accent-soft)] text-[color:var(--accent)]">
-              <s.icon className="h-5 w-5" />
-            </span>
-            <h3 className="mt-5 text-[18px] font-bold">{s.t}</h3>
-            <p className="mt-2 text-[14.5px] leading-relaxed text-[color:var(--muted)]">{s.d}</p>
-          </Reveal>
-        ))}
-      </div>
+      <Reveal className="timeline mt-12">
+        <span className="tl-rule" aria-hidden />
+        <ol className="relative grid gap-9 md:grid-cols-3 md:gap-10">
+          {steps.map((s, i) => (
+            <li key={s.t} className="relative pl-12 md:pl-0 md:pr-6">
+              <span className="tl-num absolute left-0 top-0 md:static">0{i + 1}</span>
+              <div className="md:mt-6">
+                <h3 className="flex items-center gap-2.5 text-[18px] font-semibold">
+                  <s.icon className="h-4 w-4 text-[color:var(--accent)]" />
+                  {s.t}
+                </h3>
+                <p className="mt-2 max-w-[34ch] text-[14.5px] leading-relaxed text-[color:var(--muted)]">{s.d}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </Reveal>
     </section>
   );
 }
@@ -52,13 +60,16 @@ export function Features() {
     { icon: Lock, t: "Private", d: "No account. Your files never reach our server. The free engine works fully offline after the first load." },
   ];
   return (
-    <section className="py-20 sm:py-24">
+    <section className="py-16 sm:py-24">
       <SectionHead eyebrow="Features" title="Everything you need from a transcript" sub="Built for creators, students, reporters and anyone with a recording to read." />
-      <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="spec mt-10 grid sm:grid-cols-2 sm:border-l sm:border-l-[color:var(--border)] lg:grid-cols-4">
         {items.map((f, i) => (
-          <Reveal key={f.t} delay={(i % 4) * 0.06} className="card card-lift p-5">
-            <f.icon className="h-5 w-5 text-[color:var(--accent)]" />
-            <h3 className="mt-4 text-[15.5px] font-bold">{f.t}</h3>
+          <Reveal key={f.t} delay={(i % 4) * 0.05} className="spec-cell group">
+            <div className="flex items-center justify-between">
+              <span className="font-mono text-[11px] text-[color:var(--subtle)]">{String(i + 1).padStart(2, "0")}</span>
+              <f.icon className="h-4 w-4 text-[color:var(--subtle)] transition-colors group-hover:text-[color:var(--accent)]" />
+            </div>
+            <h3 className="mt-5 text-[16px] font-semibold">{f.t}</h3>
             <p className="mt-1.5 text-[13.5px] leading-relaxed text-[color:var(--muted)]">{f.d}</p>
           </Reveal>
         ))}
@@ -67,74 +78,121 @@ export function Features() {
   );
 }
 
+type Cell = { ok: boolean | null; t: string };
+const ENGINE_ROWS: { k: string; free: Cell; gemini: Cell }[] = [
+  { k: "Where it runs", free: { ok: true, t: "No key, no account, nothing uploaded" }, gemini: { ok: true, t: "Audio goes from your browser straight to Google" } },
+  { k: "Tamil, Tanglish & mixed speech", free: { ok: null, t: "Tamil accuracy: medium" }, gemini: { ok: true, t: "Best for Tamil, Tanglish and mixed speech" } },
+  { k: "English & Hindi", free: { ok: true, t: "Good for clear English and Hindi" }, gemini: { ok: true, t: "Most accurate" } },
+  { k: "Speakers, songs, fast talk", free: { ok: false, t: "" }, gemini: { ok: true, t: "Speaker labels, songs, fast talk" } },
+  { k: "Speed", free: { ok: null, t: "Slower on old phones" }, gemini: { ok: true, t: "Fast on any phone, any length" } },
+  { k: "Offline", free: { ok: true, t: "Model downloads once (80–560 MB), then works offline" }, gemini: { ok: false, t: "Needs the internet" } },
+  { k: "Cost", free: { ok: true, t: "Free" }, gemini: { ok: true, t: "Uses your own free Google key (we never pay, you never pay)" } },
+];
+
+function Mark({ c }: { c: Cell }) {
+  if (c.ok === true) return <Check className="mt-0.5 h-4 w-4 shrink-0 text-[color:var(--accent)]" strokeWidth={2.5} />;
+  if (c.ok === false) return <Minus className="mt-0.5 h-4 w-4 shrink-0 text-[color:var(--border-strong)]" />;
+  return <span className="mt-[7px] h-[5px] w-[5px] shrink-0 bg-[color:var(--subtle)]" />;
+}
+
 export function EngineCompare() {
   return (
-    <section className="py-20 sm:py-24" id="engines">
+    <section className="py-16 sm:py-24" id="engines">
       <SectionHead eyebrow="Two engines" title="Free on your device, or best with Gemini" sub="Both are free for you. Pick what suits the file." />
-      <div className="mx-auto mt-12 grid max-w-4xl gap-4 md:grid-cols-2">
-        <Reveal className="card p-6 sm:p-7">
-          <span className="chip">
-            <Zap className="h-3.5 w-3.5 text-amber-500" /> Free engine
-          </span>
-          <h3 className="mt-4 text-[22px] font-extrabold">Runs in your browser</h3>
-          <ul className="mt-4 space-y-2.5 text-[14px] text-[color:var(--muted)]">
-            {["No key, no account, nothing uploaded", "Good for clear English and Hindi", "Tamil accuracy: medium", "Model downloads once (80–560 MB), then works offline", "Slower on old phones"].map((x) => (
-              <li key={x} className="flex gap-2">
-                <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[color:var(--border-strong)]" />
-                {x}
-              </li>
-            ))}
-          </ul>
-        </Reveal>
-        <Reveal delay={0.08} className="card relative overflow-hidden border-[color:var(--accent-line)] p-6 shadow-[0_24px_60px_-30px_var(--accent)] sm:p-7">
-          <span className="absolute right-5 top-5 rounded-full bg-[color:var(--accent)] px-2.5 py-1 text-[11px] font-bold text-white">Recommended</span>
-          <span className="chip">
-            <Sparkles className="h-3.5 w-3.5 text-[color:var(--accent)]" /> Gemini engine
-          </span>
-          <h3 className="mt-4 text-[22px] font-extrabold">Most accurate</h3>
-          <ul className="mt-4 space-y-2.5 text-[14px] text-[color:var(--muted)]">
-            {["Best for Tamil, Tanglish and mixed speech", "Speaker labels, songs, fast talk", "Fast on any phone, any length", "Uses your own free Google key (we never pay, you never pay)", "Audio goes from your browser straight to Google"].map((x) => (
-              <li key={x} className="flex gap-2">
-                <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[color:var(--accent)]" />
-                {x}
-              </li>
-            ))}
-          </ul>
-          <a href="/free-gemini-api-key/" className="btn btn-primary mt-6 h-11 px-5 text-[14px]">
-            <KeyRound className="h-4 w-4" /> Get a free key in 1 minute
-          </a>
-        </Reveal>
-      </div>
+      <Reveal className="mt-10">
+        <div className="cmp" role="table" aria-label="Free engine compared with Gemini engine">
+          <div className="cmp-row hidden sm:grid" role="row">
+            <span className="k label !font-medium" role="columnheader">
+              Compare
+            </span>
+            <div className="v !block" role="columnheader">
+              <span className="flex items-center gap-2 text-[12px] font-semibold text-[color:var(--fg)]">
+                <Zap className="h-3.5 w-3.5 text-amber-500" /> Free engine
+              </span>
+              <h3 className="font-display mt-1 text-[26px] leading-tight text-[color:var(--fg)]">Runs in your browser</h3>
+            </div>
+            <div className="v best !block" role="columnheader">
+              <span className="flex items-center gap-2 text-[12px] font-semibold text-[color:var(--fg)]">
+                <Sparkles className="h-3.5 w-3.5 text-[color:var(--accent)]" /> Gemini engine
+                <span className="ml-1 bg-[color:var(--accent)] px-1.5 py-0.5 font-mono text-[9.5px] uppercase tracking-[0.1em] text-white" style={{ borderRadius: "var(--radius-sm)" }}>
+                  Recommended
+                </span>
+              </span>
+              <h3 className="font-display mt-1 text-[26px] leading-tight text-[color:var(--fg)]">Most accurate</h3>
+            </div>
+          </div>
+          {/* phone: short column names above the rows */}
+          <div className="cmp-row sm:hidden" aria-hidden>
+            <span className="v !pt-3 text-[12px] font-semibold !text-[color:var(--fg)]">
+              <Zap className="h-3.5 w-3.5 text-amber-500" /> Free engine
+            </span>
+            <span className="v !pt-3 text-[12px] font-semibold !text-[color:var(--accent)]">
+              <Sparkles className="h-3.5 w-3.5" /> Gemini · best
+            </span>
+          </div>
+          {ENGINE_ROWS.map((r) => (
+            <div key={r.k} className="cmp-row" role="row">
+              <span className="k" role="rowheader">
+                {r.k}
+              </span>
+              <span className="v" role="cell">
+                <Mark c={r.free} />
+                {r.free.t ? <span>{r.free.t}</span> : null}
+              </span>
+              <span className="v best" role="cell">
+                <Mark c={r.gemini} />
+                <span className="text-[color:var(--fg)]">{r.gemini.t}</span>
+              </span>
+            </div>
+          ))}
+          <div className="cmp-row" role="row">
+            <span className="k hidden sm:block" />
+            <span className="v hidden sm:flex" />
+            <span className="v best col-span-2 !pr-0 sm:col-span-1 sm:!pr-4 !py-4">
+              <a href="/free-gemini-api-key/" className="btn btn-primary h-11 w-full px-5 text-[14px] sm:w-auto">
+                <KeyRound className="h-4 w-4" /> Get a free key in 1 minute
+              </a>
+            </span>
+          </div>
+        </div>
+      </Reveal>
     </section>
   );
 }
 
 export function LanguagesStrip() {
   const list = LANGUAGES.filter((l) => l.id !== "auto");
-  const row = [...list, ...list];
   return (
-    <section className="py-16">
-      <Reveal className="text-center">
-        <p className="eyebrow justify-center">
-          <Globe2 className="h-4 w-4" /> 20+ languages
-        </p>
-      </Reveal>
-      <div className="relative mt-6 overflow-hidden [mask-image:linear-gradient(90deg,transparent,#000_10%,#000_90%,transparent)]">
-        <div className="marquee flex w-max gap-3">
-          {row.map((l, i) => (
-            <span key={i} className="chip !px-4 !py-2 !text-[13.5px]">
-              <span className="font-bold text-[color:var(--fg)]">{l.native}</span>
-              {l.native !== l.label ? <span>{l.label}</span> : null}
-            </span>
-          ))}
+    <section className="wrap py-16 sm:py-20">
+      <Reveal className="grid gap-x-12 gap-y-6 border-t border-[color:var(--ink)] pt-5 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)]">
+        <div>
+          <p className="eyebrow">Languages</p>
+          <p className="font-display mt-4 text-[34px] leading-[1.06] sm:text-[46px]">
+            20+ languages<span className="text-[color:var(--accent)]">.</span>
+          </p>
+          <div className="index-links mt-6 flex flex-wrap gap-x-4 gap-y-2 text-[13.5px] font-medium">
+            {LANDINGS.filter((l) => l.kind === "language").map((l) => (
+              <a key={l.slug} href={`/${l.slug}/`} className="ulink">
+                {l.menu}
+              </a>
+            ))}
+          </div>
         </div>
-      </div>
-      <Reveal className="mt-8 flex flex-wrap justify-center gap-2">
-        {LANDINGS.filter((l) => l.kind === "language").map((l) => (
-          <a key={l.slug} href={`/${l.slug}/`} className="rounded-full border border-[color:var(--border)] px-3.5 py-1.5 text-[13px] font-medium text-[color:var(--muted)] transition-colors hover:border-[color:var(--accent-line)] hover:text-[color:var(--accent)]">
-            {l.menu}
-          </a>
-        ))}
+        <ul className="toc columns-1 gap-x-10 sm:columns-2 lg:columns-3">
+          {list.map((l) => (
+            <li key={l.id}>
+              <span className="text-[16px] font-medium text-[color:var(--fg)]">{l.native}</span>
+              {l.native !== l.label ? (
+                <>
+                  <span className="lead" />
+                  <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-[color:var(--subtle)]">{l.label}</span>
+                </>
+              ) : (
+                <span className="lead invisible" />
+              )}
+            </li>
+          ))}
+        </ul>
       </Reveal>
     </section>
   );
@@ -142,20 +200,27 @@ export function LanguagesStrip() {
 
 export function FaqSection({ faqs, title = "Questions people ask" }: { faqs: Faq[]; title?: string }) {
   return (
-    <section className="py-20 sm:py-24">
-      <SectionHead eyebrow="FAQ" title={title} />
-      <div className="mx-auto mt-10 max-w-3xl space-y-3">
-        {faqs.map((f, i) => (
-          <Reveal key={f.q} delay={Math.min(i, 5) * 0.04}>
-            <details className="faq card group px-5 py-4 open:shadow-[var(--shadow-md)]">
-              <summary className="flex cursor-pointer items-center justify-between gap-4 text-[15.5px] font-semibold">
-                {f.q}
-                <span className="faq-icon flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[color:var(--card-alt)] text-[18px] leading-none text-[color:var(--muted)] transition-transform duration-300">+</span>
-              </summary>
-              <p className="faq-body mt-3 text-[14.5px] leading-relaxed text-[color:var(--muted)]">{f.a}</p>
-            </details>
-          </Reveal>
-        ))}
+    <section className="py-16 sm:py-24">
+      <div className="grid gap-x-12 gap-y-8 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)]">
+        <div className="lg:sticky lg:top-24 lg:self-start">
+          <SectionHead eyebrow="FAQ" title={title} stacked />
+        </div>
+        <div>
+          {faqs.map((f, i) => (
+            <Reveal key={f.q} delay={Math.min(i, 5) * 0.04} className="faq-wrap">
+              <details className={`faq group ${i === 0 ? "!border-t !border-t-[color:var(--ink)]" : ""}`}>
+                <summary className="flex cursor-pointer items-start justify-between gap-6 py-5">
+                  <span className="flex gap-4">
+                    <span className="mt-[3px] w-6 shrink-0 font-mono text-[11px] text-[color:var(--subtle)]">{String(i + 1).padStart(2, "0")}</span>
+                    <span className="faq-q text-[16px] font-semibold leading-snug transition-colors">{f.q}</span>
+                  </span>
+                  <span className="faq-icon mt-1.5 text-[color:var(--fg)]" aria-hidden />
+                </summary>
+                <p className="faq-body -mt-1 max-w-[64ch] pb-6 pl-10 text-[15px] leading-relaxed text-[color:var(--muted)]">{f.a}</p>
+              </details>
+            </Reveal>
+          ))}
+        </div>
       </div>
       <JsonLd data={{ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) }} />
     </section>
@@ -164,23 +229,19 @@ export function FaqSection({ faqs, title = "Questions people ask" }: { faqs: Faq
 
 export function SisterCta() {
   return (
-    <section className="py-16">
-      <Reveal className="relative overflow-hidden rounded-[28px] border border-[color:var(--border)] bg-[color:var(--bg-alt)] p-7 sm:p-10">
-        <div className="hero-grid !opacity-40" />
-        <div className="relative flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
-          <div className="max-w-xl">
-            <p className="eyebrow !text-[#16a34a]">
-              <AudioLines className="h-4 w-4" /> Sister tool
-            </p>
-            <h2 className="mt-3 text-[24px] font-extrabold sm:text-[30px]">Need it in English? Translate the audio.</h2>
-            <p className="mt-3 text-[15px] leading-relaxed text-[color:var(--muted)]">
-              {SISTER.name} turns Tamil, Hindi and other speech into English text, English subtitles and even an English voice you can download.
-            </p>
-          </div>
-          <a href={SISTER.url} target="_blank" rel="noopener" className="btn h-12 shrink-0 bg-[#16a34a] px-6 text-[15px] text-white shadow-[0_12px_28px_-12px_#16a34a] hover:bg-[#15803d]">
-            Open {SISTER.name} <ArrowUpRight className="h-4 w-4" />
-          </a>
+    <section className="py-12">
+      <Reveal className="flex flex-col gap-5 border border-l-[3px] border-[color:var(--border)] border-l-[color:var(--sister)] px-5 py-5 sm:px-7 rounded-[5px] md:flex-row md:items-center md:justify-between md:gap-10">
+        <div className="min-w-0">
+          <p className="font-mono text-[10.5px] uppercase tracking-[0.12em] text-[color:var(--sister)]">Sister tool</p>
+          <h2 className="mt-1.5 text-[26px] leading-tight sm:text-[30px]">Need it in English? Translate the audio.</h2>
+          <p className="mt-1.5 max-w-2xl text-[14.5px] leading-relaxed text-[color:var(--muted)]">
+            {SISTER.name} turns Tamil, Hindi and other speech into English text, English subtitles and even an English voice you can download.
+          </p>
         </div>
+        <a href={SISTER.url} target="_blank" rel="noopener" className="group inline-flex shrink-0 items-center gap-2 text-[15px] font-semibold text-[color:var(--sister)]">
+          <span className="ulink">Open {SISTER.name}</span>
+          <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+        </a>
       </Reveal>
     </section>
   );
@@ -194,21 +255,21 @@ export function TrustRow() {
     { icon: Clock3, t: "Time for every line" },
   ];
   return (
-    <div className="stagger mt-8 flex flex-wrap items-center justify-center gap-2 lg:justify-start">
-      {items.map((x) => (
-        <span key={x.t} className="chip">
-          <x.icon className="h-3.5 w-3.5 text-[color:var(--accent)]" /> {x.t}
-        </span>
+    <ul className="mt-8 grid grid-cols-2 border-t border-[color:var(--ink)]">
+      {items.map((x, i) => (
+        <li key={x.t} className={`flex items-center gap-2.5 border-b border-[color:var(--border)] py-3 text-[13.5px] font-medium ${i % 2 === 0 ? "pr-3" : "border-l pl-4"}`}>
+          <x.icon className="h-4 w-4 shrink-0 text-[color:var(--accent)]" /> {x.t}
+        </li>
       ))}
-    </div>
+    </ul>
   );
 }
 
-/** Long-form text for a page, kept under the tool. */
+/** Long-form text for a page, kept under the tool. Set like an article. */
 export function Prose({ sections }: { sections: { h2: string; p: string[] }[] }) {
   return (
     <section className="py-16">
-      <Reveal className="prose-seo mx-auto max-w-3xl">
+      <Reveal className="prose-seo prose-article mx-auto max-w-[68ch] border-t border-[color:var(--border)] pt-4">
         {sections.map((s) => (
           <div key={s.h2}>
             <h2>{s.h2}</h2>

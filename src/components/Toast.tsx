@@ -25,7 +25,7 @@ export function Toaster() {
     <div
       key={msg.id}
       role="status"
-      className="fixed bottom-6 left-1/2 z-[120] flex items-center gap-2 rounded-full bg-[color:var(--fg)] px-4 py-2.5 text-[13px] font-semibold text-white shadow-[var(--shadow-lg)]"
+      className="fixed bottom-6 left-1/2 z-[120] flex items-center gap-2 rounded-[4px] bg-[color:var(--fg)] px-4 py-2.5 text-[13px] font-semibold text-white"
       style={{ animation: "toastIn 0.3s var(--ease) both", transform: "translateX(-50%)" }}
     >
       <CheckCircle2 className="h-4 w-4 text-emerald-400" /> {msg.text}

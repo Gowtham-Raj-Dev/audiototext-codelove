@@ -219,7 +219,7 @@ export function Transcriber({ defaultLanguage = "auto", videoFirst = false, init
             </div>
           </div>
 
-          <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-3 rounded-2xl bg-[color:var(--bg-alt)] px-4 py-3">
+          <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-3 rounded-[5px] border border-dashed border-[color:var(--border-strong)] px-4 py-3">
             {engine === "free" ? (
               <div className="flex items-center gap-3">
                 <span className="text-[13px] font-semibold">Model</span>
@@ -253,8 +253,8 @@ export function Transcriber({ defaultLanguage = "auto", videoFirst = false, init
           <div className="flex items-center gap-4">
             <Equalizer />
             <div className="min-w-0 flex-1">
-              <p className="truncate text-[15px] font-semibold">{progress.stage || "Working…"}</p>
-              <p className="truncate text-[12.5px] text-[color:var(--subtle)]">
+              <p className="font-display truncate text-[24px] leading-tight">{progress.stage || "Working…"}</p>
+              <p className="mt-0.5 truncate font-mono text-[11.5px] text-[color:var(--subtle)]">
                 {file.name} · {engine === "gemini" ? "Gemini" : `Free engine (${quality})`} · {getLanguage(language).label}
               </p>
             </div>
@@ -266,7 +266,7 @@ export function Transcriber({ defaultLanguage = "auto", videoFirst = false, init
           <div className="mt-5 max-h-[280px] space-y-1 overflow-y-auto">
             {segments.length ? (
               segments.slice(-40).map((s) => (
-                <div key={s.id} className="animate-fade-up flex gap-3 rounded-xl px-2 py-1.5">
+                <div key={s.id} className="animate-fade-up flex gap-3 border-b border-[color:var(--rule-blue)] px-1 py-2">
                   <span className="seg-time !px-0">{clock(s.start)}</span>
                   <span className="text-[14.5px] leading-relaxed">{s.text}</span>
                 </div>
@@ -275,8 +275,8 @@ export function Transcriber({ defaultLanguage = "auto", videoFirst = false, init
               <div className="space-y-2.5 py-1">
                 {[90, 70, 82].map((w, i) => (
                   <div key={i} className="flex items-center gap-3">
-                    <span className="shimmer h-5 w-12 rounded-md" />
-                    <span className="shimmer h-5 rounded-md" style={{ width: `${w}%` }} />
+                    <span className="shimmer h-5 w-12 rounded-[3px]" />
+                    <span className="shimmer h-5 rounded-[3px]" style={{ width: `${w}%` }} />
                   </div>
                 ))}
               </div>
@@ -292,7 +292,7 @@ export function Transcriber({ defaultLanguage = "auto", videoFirst = false, init
         <div className="animate-fade-up grid items-start gap-4 lg:grid-cols-[380px_1fr]">
           <div className="space-y-3 lg:sticky lg:top-20">
             <Player url={url} video={video} peaks={peaks} media={media} onTime={setTime} marks={segments.map((s) => s.start)} />
-            <div className="rounded-[20px] border border-[color:var(--border)] bg-white p-4">
+            <div className="rounded-[8px] border border-[color:var(--border-strong)] bg-white p-4">
               <FileRow file={file} duration={duration} small />
               <div className="mt-3 flex flex-wrap gap-2 text-[12px]">
                 <span className="chip">{engine === "gemini" ? "Gemini" : "Free engine"}</span>
@@ -338,7 +338,7 @@ function FileRow({ file, duration, onRemove, small }: { file: File; duration: nu
   const Icon = isVideoFile(file) ? FileVideo : FileAudio;
   return (
     <div className="flex items-center gap-3">
-      <span className={`flex shrink-0 items-center justify-center rounded-2xl bg-[color:var(--accent-soft)] text-[color:var(--accent)] ${small ? "h-10 w-10" : "h-12 w-12"}`}>
+      <span className={`flex shrink-0 items-center justify-center rounded-[5px] border border-[color:var(--accent-line)] bg-white text-[color:var(--accent)] ${small ? "h-10 w-10" : "h-12 w-12"}`}>
         <Icon className="h-5 w-5" />
       </span>
       <div className="min-w-0 flex-1">
@@ -360,7 +360,7 @@ function FileRow({ file, duration, onRemove, small }: { file: File; duration: nu
 
 function ErrorBox({ text }: { text: string }) {
   return (
-    <div className="animate-pop mt-5 flex gap-3 rounded-2xl border border-red-200 bg-red-50 p-4 text-[13.5px] text-red-800">
+    <div className="animate-pop mt-5 flex gap-3 rounded-[5px] border border-l-[3px] border-red-200 border-l-red-600 bg-red-50/60 p-4 text-[13.5px] text-red-800">
       <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
       <span>{text}</span>
     </div>
@@ -369,9 +369,9 @@ function ErrorBox({ text }: { text: string }) {
 
 function Equalizer() {
   return (
-    <span className="flex h-12 w-12 shrink-0 items-center justify-center gap-[3px] rounded-2xl bg-[color:var(--accent-soft)]">
+    <span className="flex h-12 w-12 shrink-0 items-center justify-center gap-[3px] rounded-[5px] border border-[color:var(--accent-line)] bg-white">
       {[0, 0.15, 0.3, 0.45, 0.2].map((d, i) => (
-        <span key={i} className="wave-bar h-6 w-[3px] rounded-full bg-[color:var(--accent)]" style={{ animationDelay: `${d}s` }} />
+        <span key={i} className="wave-bar h-6 w-[3px] bg-[color:var(--accent)]" style={{ animationDelay: `${d}s` }} />
       ))}
     </span>
   );

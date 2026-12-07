@@ -28,14 +28,14 @@ const BRAND = {
 
 // The mark: three sound bars turning into three lines of text.
 const glyph = (fill = "#fff") => `
-  <rect x="11" y="25" width="5" height="14" rx="2.5" fill="${fill}"/>
-  <rect x="19.5" y="18" width="5" height="28" rx="2.5" fill="${fill}"/>
-  <rect x="28" y="27" width="5" height="10" rx="2.5" fill="${fill}"/>
-  <rect x="37" y="21" width="16" height="4.5" rx="2.25" fill="${fill}"/>
-  <rect x="37" y="29.75" width="11" height="4.5" rx="2.25" fill="${fill}" opacity=".85"/>
-  <rect x="37" y="38.5" width="14" height="4.5" rx="2.25" fill="${fill}" opacity=".7"/>`;
+  <rect x="11" y="25" width="5" height="14" rx="1.5" fill="${fill}"/>
+  <rect x="19.5" y="18" width="5" height="28" rx="1.5" fill="${fill}"/>
+  <rect x="28" y="27" width="5" height="10" rx="1.5" fill="${fill}"/>
+  <rect x="37" y="21" width="16" height="4.5" rx="1" fill="${fill}"/>
+  <rect x="37" y="29.75" width="11" height="4.5" rx="1" fill="${fill}" opacity=".85"/>
+  <rect x="37" y="38.5" width="14" height="4.5" rx="1" fill="${fill}" opacity=".7"/>`;
 
-const iconSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="${BRAND.accent}"/>${glyph()}</svg>`;
+const iconSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="8" fill="${BRAND.accent}"/>${glyph()}</svg>`;
 const maskableSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" fill="${BRAND.accent}"/><g transform="translate(9.6 9.6) scale(.7)">${glyph()}</g></svg>`;
 
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
@@ -49,7 +49,7 @@ const ogSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630"
   <rect width="1200" height="630" fill="url(#g)"/>
   <rect width="1200" height="630" fill="url(#fade)"/>
   <g transform="translate(72 70)">
-    <svg width="64" height="64" viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="${BRAND.accent}"/>${glyph()}</svg>
+    <svg width="64" height="64" viewBox="0 0 64 64"><rect width="64" height="64" rx="8" fill="${BRAND.accent}"/>${glyph()}</svg>
     <text x="84" y="44" font-family="Segoe UI, Arial, sans-serif" font-size="34" font-weight="800" fill="#0b0b0c">${esc(BRAND.name[0])}<tspan fill="${BRAND.accent}">${esc(BRAND.name[1])}</tspan>${esc(BRAND.name[2])}</text>
   </g>
   <text x="72" y="240" font-family="Segoe UI, Arial, sans-serif" font-size="58" font-weight="800" fill="#0b0b0c" letter-spacing="-1.5">${esc(BRAND.title)}</text>

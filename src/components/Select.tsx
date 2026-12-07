@@ -48,14 +48,14 @@ export function Select({ value, options, onChange, label, searchable, className 
         <ChevronDown className={`h-4 w-4 shrink-0 text-[color:var(--subtle)] transition-transform duration-300 ${open ? "rotate-180" : ""}`} />
       </button>
       {open && (
-        <div className="animate-pop absolute left-0 right-0 z-40 mt-2 overflow-hidden rounded-2xl border border-[color:var(--border)] bg-white shadow-[var(--shadow-lg)]">
+        <div className="animate-pop absolute left-0 right-0 z-40 mt-1.5 overflow-hidden rounded-[6px] border border-[color:var(--ink)] bg-white shadow-[var(--shadow-lg)]">
           {searchable ? (
             <div className="flex items-center gap-2 border-b border-[color:var(--border)] px-3">
               <Search className="h-4 w-4 text-[color:var(--subtle)]" />
               <input autoFocus value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search…" className="h-10 w-full bg-transparent text-[14px] outline-none" />
             </div>
           ) : null}
-          <ul role="listbox" className="max-h-72 overflow-y-auto p-1.5">
+          <ul role="listbox" className="max-h-72 overflow-y-auto p-1">
             {list.map((o) => (
               <li key={o.value}>
                 <button
@@ -66,7 +66,7 @@ export function Select({ value, options, onChange, label, searchable, className 
                     onChange(o.value);
                     setOpen(false);
                   }}
-                  className={`flex w-full items-center gap-2 rounded-xl px-3 py-2 text-left text-[14px] transition-colors ${o.value === value ? "bg-[color:var(--accent-soft)] text-[color:var(--accent)]" : "hover:bg-[color:var(--card-alt)]"}`}
+                  className={`flex w-full items-center gap-2 rounded-[3px] px-3 py-2 text-left text-[14px] transition-colors ${o.value === value ? "bg-[color:var(--accent-soft)] text-[color:var(--accent)]" : "hover:bg-[color:var(--card-alt)]"}`}
                 >
                   {o.icon}
                   <span className="font-medium">{o.label}</span>
