@@ -76,6 +76,17 @@ const safeName = (n: string) => n.replace(/[^\w.\-]+/g, "_").slice(-80) || "file
 
 /** Mounts `file` read-only (WORKERFS: big videos are read from disk, not copied), runs FFmpeg, returns the output. */
 async function runFFmpeg(file: File, output: string, args: (input: string) => string[], onProgress?: (p: number) => void): Promise<Uint8Array> {
+  try {
+    return await runOnce(file, output, args, onProgress);
+  } catch (e) {
+    // the wasm engine sometimes breaks after earlier jobs ("memory access out of bounds"): start a fresh one and try again
+    if (!/memory access|RuntimeError|unreachable|Aborted/i.test(String((e as Error)?.message ?? e))) throw e;
+    stopFFmpeg();
+    return runOnce(file, output, args, onProgress);
+  }
+}
+
+async function runOnce(file: File, output: string, args: (input: string) => string[], onProgress?: (p: number) => void): Promise<Uint8Array> {
   const ff = await getFFmpeg();
   const dir = `/in${++jobId}`;
   await ff.createDir(dir);

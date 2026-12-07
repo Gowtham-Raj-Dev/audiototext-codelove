@@ -32,10 +32,10 @@ export function Header() {
 
   return (
     <header
-      className={`no-print sticky top-0 z-50 w-full transition-all duration-300 ${
-        scrolled || open ? "border-b border-[color:var(--border)] bg-white/90 backdrop-blur-xl" : "border-b border-transparent bg-white/0"
-      }`}
+      className={`no-print sticky top-0 z-50 w-full border-b transition-colors duration-300 ${scrolled || open ? "border-[color:var(--border)]" : "border-transparent"}`}
     >
+      {/* blur on its own layer: a backdrop-filter on the header itself would trap the fixed mobile menu inside it */}
+      <div aria-hidden className={`absolute inset-0 -z-10 transition-all duration-300 ${scrolled || open ? "bg-white/90 backdrop-blur-xl" : "bg-white/0"}`} />
       <div className="wrap flex h-14 items-center justify-between gap-3 sm:h-16">
         <a href="/" aria-label="Audio to Text home" className="shrink-0">
           <Logo />
