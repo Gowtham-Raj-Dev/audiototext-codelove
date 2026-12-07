@@ -6,7 +6,7 @@ import { pageMeta } from "@/lib/seo";
 
 export const metadata: Metadata = pageMeta({
   title: "How to Get a Free Gemini API Key (1 Minute Guide)",
-  description: "Get a free Google Gemini API key from Google AI Studio in one minute, then use it for accurate Tamil, Tanglish and English audio to text. Safe, no card.",
+  description: "Get a free Google Gemini API key from Google AI Studio in one minute, then use it for accurate audio to text in any language. Safe, no card.",
   path: "/free-gemini-api-key/",
   absoluteTitle: true,
 });
@@ -17,7 +17,7 @@ export default function Page() {
       <SimplePage
         eyebrow="Guide · 1 minute"
         title="Get your free Gemini API key"
-        intro="The Gemini engine gives the most accurate text, especially for Tamil, Tanglish and mixed speech. It runs on your own free key from Google, so it costs nothing and your audio never touches our server."
+        intro="The Gemini engine gives the most accurate text, especially for mixed speech and less common languages. It runs on your own free key from Google, so it costs nothing and your audio never touches our server."
       >
         <h2>Step 1: Open Google AI Studio</h2>
         <p>

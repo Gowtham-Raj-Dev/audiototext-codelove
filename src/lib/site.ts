@@ -7,7 +7,7 @@ export const SITE = {
   tagline: "Free audio & video to text with timestamps",
   // ≤160 chars so Google shows it whole
   description:
-    "Free audio to text and video to text online. Tamil, Tanglish, English, Hindi and 15+ languages, with the time of every line. TXT, SRT, VTT. No sign-up.",
+    "Free audio to text and video to text online. English, Hindi, Spanish, Tamil and 16 more languages, with the time of every line. TXT, SRT, VTT. No sign-up.",
   url: IS_PROD ? "https://audiototext.codelove.in" : "http://localhost:3000",
   creator: "Gowtham",
   creatorUrl: "https://gowtham.codelove.in",
@@ -20,13 +20,13 @@ export const OG_IMAGE = {
   url: "/og-image.png",
   width: 1200,
   height: 630,
-  alt: "Audio to Text by CodeLove: free Tamil, Tanglish and English audio and video to text with timestamps",
+  alt: "Audio to Text by CodeLove: free audio and video to text with timestamps, in any language",
 } as const;
 
 /** Google Analytics 4 measurement ID for this site (create a property, paste it here; empty = off). */
 export const GA_ID: string = "G-PTPQC1WRLG";
 
-/** The sister site: same engine, Tamil → English text and English voice. */
+/** The sister site: same engine, any language → English text and English voice. */
 export const SISTER = { name: "Audio Translator", url: "https://audiotranslator.codelove.in" } as const;
 
 export const NAV_LINKS = [
@@ -56,6 +56,6 @@ export const NETWORK_LINKS: readonly { label: string; href: string; title?: stri
   { label: "Webly – Website Tools", href: "https://webly.codelove.in", title: "Free website tools: analytics, SEO audit & site checks" },
   { label: "Minisites – Small Website", href: "https://minisites.codelove.in", title: "Free small website builder — your own site at minisites.codelove.in/yourname" },
   { label: "Noise Remover", href: "https://noiseremover.codelove.in", title: "Free AI noise remover for voice, audio and video" },
-  { label: "Audio Translator", href: "https://audiotranslator.codelove.in", title: "Translate Tamil audio to English text and English voice" },
+  { label: "Audio Translator", href: "https://audiotranslator.codelove.in", title: "Translate any audio or video to English text and English voice" },
   { label: "CodeLove Apps", href: "https://apps.codelove.in", title: "Free Android games and tools (APK)" },
 ];

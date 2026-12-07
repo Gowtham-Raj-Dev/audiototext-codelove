@@ -20,7 +20,7 @@ const display = Instrument_Serif({ subsets: ["latin"], variable: "--font-display
 
 export const viewport: Viewport = { themeColor: "#ffffff" };
 
-const TITLE = "Audio to Text Free: Tamil, English & Video to Text Online";
+const TITLE = "Audio to Text Free: Audio & Video to Text Online, Any Language";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),

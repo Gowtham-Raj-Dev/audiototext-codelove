@@ -7,7 +7,7 @@ export const HOME_FAQS: Faq[] = [
   },
   {
     q: "Which languages can it write?",
-    a: "Tamil (in Tamil script), Tanglish (Tamil in English letters), English, Hindi, Telugu, Malayalam, Kannada, Marathi, Bengali, Urdu, Arabic, Spanish, French, German, Portuguese, Russian, Japanese, Korean, Chinese and Indonesian. “Auto detect” works too, and mixed speech like Tamil with English words is handled.",
+    a: "English, Hindi, Spanish, Arabic, French, Portuguese, Tamil (in Tamil script, or Tanglish in English letters), Telugu, Bengali, Urdu, Malayalam, Kannada, Marathi, Russian, German, Japanese, Korean, Chinese and Indonesian. “Auto detect” works too, and mixed speech (a language with English words) is handled.",
   },
   {
     q: "Do I get the time of each line?",
@@ -30,7 +30,7 @@ export const HOME_FAQS: Faq[] = [
     a: "There is no fixed limit. Long recordings are cut into one-minute parts at quiet moments. With Gemini, one hour usually takes a few minutes. The free engine is slower and depends on your device.",
   },
   {
-    q: "Why is my Tamil text not perfect?",
-    a: "Background music, noise, very fast talk and people speaking together make any engine miss words. Use the Gemini engine for Tamil, pick “Tamil” instead of “Auto”, and fix the few wrong words by clicking the line. For noisy files, clean them first with our free Noise Remover.",
+    q: "Why is my text not perfect?",
+    a: "Background music, noise, very fast talk and people speaking together make any engine miss words. Use the Gemini engine, pick the spoken language instead of “Auto”, and fix the few wrong words by clicking the line. For noisy files, clean them first with our free Noise Remover.",
   },
 ];

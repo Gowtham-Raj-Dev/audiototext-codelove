@@ -40,10 +40,10 @@ export function Header() {
         <div className="wrap flex h-8 items-center justify-between font-mono text-[10.5px] uppercase tracking-[0.12em] text-[color:var(--subtle)]">
           <span>Free transcripts · every line with its time</span>
           <span className="flex items-center gap-4">
-            <span>Tamil</span>
-            <span>Tanglish</span>
             <span>English</span>
             <span>हिन्दी</span>
+            <span>Español</span>
+            <span>العربية</span>
             <span className="text-[color:var(--fg)]">+ 16 more</span>
           </span>
         </div>
@@ -117,7 +117,7 @@ export function Header() {
               </ul>
               <a href={SISTER.url} target="_blank" rel="noopener" className="mt-6 flex items-center justify-between border border-l-[3px] border-[color:var(--border)] border-l-[color:var(--sister)] px-4 py-3.5 text-[13.5px]" style={{ borderRadius: "var(--radius)" }}>
                 <span>
-                  <span className="block font-semibold">Need English from Tamil audio?</span>
+                  <span className="block font-semibold">Need it in English instead?</span>
                   <span className="text-[color:var(--muted)]">
                     Try <span className="font-semibold text-[color:var(--sister)]">{SISTER.name}</span>
                   </span>

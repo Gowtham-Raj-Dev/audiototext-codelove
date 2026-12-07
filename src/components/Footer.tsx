@@ -21,7 +21,7 @@ export function Footer() {
               <Logo />
             </a>
             <p className="mt-5 text-[14px] leading-relaxed text-[color:var(--muted)]">
-              Turn audio and video into text with the time of every line. Tamil, Tanglish, English, Hindi and more. Free, private, and it all runs in your browser.
+              Turn audio and video into text with the time of every line. English, Hindi, Spanish, Tamil and 16 more languages. Free, private, and it all runs in your browser.
             </p>
             <ul className="mt-5 border-t border-[color:var(--border)] text-[13px] font-medium">
               <li className="flex items-center gap-2 border-b border-[color:var(--border)] py-2">

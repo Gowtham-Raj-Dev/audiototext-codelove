@@ -61,7 +61,7 @@ export function toolJsonLd({ name, description, path }: { name: string; descript
         browserRequirements: "Requires JavaScript and a modern web browser.",
         isAccessibleForFree: true,
         offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
-        featureList: ["Audio to text", "Video to text", "Timestamps for every line", "Tamil and Tanglish", "SRT and VTT subtitles", "Speaker labels", "Extract audio from video"],
+        featureList: ["Audio to text", "Video to text", "Timestamps for every line", "20 languages, own scripts", "SRT and VTT subtitles", "Speaker labels", "Extract audio from video"],
         inLanguage: "en",
         isPartOf: { "@id": WEBSITE_ID },
         publisher: { "@id": ORG_ID },

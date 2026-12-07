@@ -213,7 +213,7 @@ export function Transcriber({ defaultLanguage = "auto", videoFirst = false, init
                 {engine === "free"
                   ? `Runs in your browser, nothing uploaded. First time downloads the model (about ${freeModel.mb} MB).`
                   : key
-                    ? "Most accurate for Tamil, Tanglish and mixed speech. Uses your own free key."
+                    ? "Most accurate, even for mixed speech. Uses your own free key."
                     : "Needs your free Google key (1 minute to get)."}
               </p>
             </div>

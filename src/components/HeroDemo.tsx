@@ -4,9 +4,9 @@ import { useEffect, useState } from "react";
 
 /** A looping preview: a transcript sheet typing itself, line by line, with the time in the margin. */
 const LINES = [
-  { t: "00:00", text: "வணக்கம் எல்லாருக்கும், இன்னைக்கு ஒரு சின்ன tip.", tag: "Tamil" },
-  { t: "00:04", text: "inga vaa thambi, enna panra?", tag: "Tanglish" },
-  { t: "00:07", text: "Let's start with the most important part.", tag: "English" },
+  { t: "00:00", text: "Let's start with the most important part.", tag: "English" },
+  { t: "00:04", text: "Hoy les comparto un truco muy fácil.", tag: "Spanish" },
+  { t: "00:07", text: "வணக்கம் எல்லாருக்கும், இன்னைக்கு ஒரு சின்ன tip.", tag: "Tamil" },
   { t: "00:11", text: "आज हम कुछ नया सीखेंगे।", tag: "Hindi" },
 ];
 

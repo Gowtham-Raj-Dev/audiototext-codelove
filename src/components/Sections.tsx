@@ -21,7 +21,7 @@ export function SectionHead({ eyebrow, title, sub, stacked = false }: { eyebrow:
 export function HowItWorks() {
   const steps = [
     { icon: Upload, t: "Upload or record", d: "Drop any audio or video file, or record your voice right here. Any length." },
-    { icon: Languages, t: "Pick the language", d: "Tamil, Tanglish, English, Hindi and 15+ more. Free engine, or Gemini for the best accuracy." },
+    { icon: Languages, t: "Pick the language", d: "English, Hindi, Spanish, Arabic, Tamil and 15 more, or Auto detect. Free engine, or Gemini for the best accuracy." },
     { icon: MousePointerClick, t: "Read, fix, download", d: "Every line has its time. Click to listen, edit any word, then download TXT, SRT, VTT or Word." },
   ];
   return (
@@ -51,7 +51,7 @@ export function HowItWorks() {
 export function Features() {
   const items = [
     { icon: Clock3, t: "Time for every line", d: "See exactly which second each sentence was said. Click a time to jump there." },
-    { icon: Languages, t: "Tamil & Tanglish done right", d: "Real Tamil script, no wrong letters, and one-click Tanglish for captions." },
+    { icon: Languages, t: "Every script done right", d: "Each language in its own letters (हिन्दी, தமிழ், العربية, 日本語), mixed speech kept as spoken, and one-click Tanglish for Tamil captions." },
     { icon: FileVideo, t: "Video to text", d: "MP4, MOV, MKV, WebM: the sound is pulled out automatically. Download it as MP3 too." },
     { icon: Users, t: "Who is speaking", d: "Speaker 1, Speaker 2 labels for interviews and meetings. Rename them in a click." },
     { icon: Pencil, t: "Edit in place", d: "Fix any word right on the line. Your edits go into every download." },
@@ -81,7 +81,7 @@ export function Features() {
 type Cell = { ok: boolean | null; t: string };
 const ENGINE_ROWS: { k: string; free: Cell; gemini: Cell }[] = [
   { k: "Where it runs", free: { ok: true, t: "No key, no account, nothing uploaded" }, gemini: { ok: true, t: "Audio goes from your browser straight to Google" } },
-  { k: "Tamil, Tanglish & mixed speech", free: { ok: null, t: "Tamil accuracy: medium" }, gemini: { ok: true, t: "Best for Tamil, Tanglish and mixed speech" } },
+  { k: "Mixed & less common languages", free: { ok: null, t: "Accuracy: medium" }, gemini: { ok: true, t: "Best for mixed speech and every language" } },
   { k: "English & Hindi", free: { ok: true, t: "Good for clear English and Hindi" }, gemini: { ok: true, t: "Most accurate" } },
   { k: "Speakers, songs, fast talk", free: { ok: false, t: "" }, gemini: { ok: true, t: "Speaker labels, songs, fast talk" } },
   { k: "Speed", free: { ok: null, t: "Slower on old phones" }, gemini: { ok: true, t: "Fast on any phone, any length" } },
@@ -235,7 +235,7 @@ export function SisterCta() {
           <p className="font-mono text-[10.5px] uppercase tracking-[0.12em] text-[color:var(--sister)]">Sister tool</p>
           <h2 className="mt-1.5 text-[26px] leading-tight sm:text-[30px]">Need it in English? Translate the audio.</h2>
           <p className="mt-1.5 max-w-2xl text-[14.5px] leading-relaxed text-[color:var(--muted)]">
-            {SISTER.name} turns Tamil, Hindi and other speech into English text, English subtitles and even an English voice you can download.
+            {SISTER.name} turns speech in any of 20 languages into English text, English subtitles and even an English voice you can download.
           </p>
         </div>
         <a href={SISTER.url} target="_blank" rel="noopener" className="group inline-flex shrink-0 items-center gap-2 text-[15px] font-semibold text-[color:var(--sister)]">

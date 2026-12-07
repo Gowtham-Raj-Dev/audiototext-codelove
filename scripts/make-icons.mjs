@@ -17,7 +17,7 @@ const BRAND = {
   name: ["Audio ", "to", " Text"],
   title: "Audio & video to text,",
   title2: "every line with its time",
-  sub: "Tamil · Tanglish · English · Hindi · 20+ languages · Free",
+  sub: "English · Hindi · Spanish · Arabic · Tamil · 20 languages · Free",
   domain: "audiototext.codelove.in",
   lines: [
     ["00:00", "வணக்கம், இன்னைக்கு ஒரு சின்ன tip."],
