@@ -24,7 +24,7 @@ export const OG_IMAGE = {
 } as const;
 
 /** Google Analytics 4 measurement ID for this site (create a property, paste it here; empty = off). */
-export const GA_ID: string = "";
+export const GA_ID: string = "G-PTPQC1WRLG";
 
 /** The sister site: same engine, Tamil → English text and English voice. */
 export const SISTER = { name: "Audio Translator", url: "https://audiotranslator.codelove.in" } as const;
