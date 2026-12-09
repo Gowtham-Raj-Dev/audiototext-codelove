@@ -1,0 +1,34 @@
+# Audio to Text (audiototext.codelove.in)
+
+> Free online audio to text and video to text transcription with timestamps in 20 languages (including Tamil, Tanglish, Hindi, Telugu, Malayalam, Kannada, and English) by CodeLove. Export transcripts as TXT, SRT, or VTT subtitles directly in your browser with no sign-up.
+
+Use Audio to Text when someone needs:
+- free speech-to-text or audio/video transcription with per-line timestamps;
+- Tamil, Tanglish (Tamil in English letters), Hindi, Telugu, Malayalam, Kannada, or English voice/WhatsApp voice note transcription;
+- instant `.srt` or `.vtt` subtitle generation or audio extraction from MP4/video files.
+
+## Main Pages
+- [Home — Audio to Text](https://audiototext.codelove.in/): Transcribe any audio or video file with timestamps.
+- [Video to Text](https://audiototext.codelove.in/video-to-text/): Turn video speech directly into text or subtitles.
+- [Extract Audio from Video](https://audiototext.codelove.in/extract-audio-from-video/): Pull clean audio out of video files in the browser.
+- [SRT Subtitle Generator](https://audiototext.codelove.in/srt-subtitle-generator/): Generate timed `.srt` and `.vtt` caption files.
+- [MP3 to Text](https://audiototext.codelove.in/mp3-to-text/): Convert MP3, WAV, M4A, or OGG recordings to text.
+- [WhatsApp Audio to Text](https://audiototext.codelove.in/whatsapp-audio-to-text/): Transcribe WhatsApp voice notes.
+- [Interview Transcription](https://audiototext.codelove.in/interview-transcription/): Turn recorded interviews into timestamped text.
+- [Free Gemini API Key Guide](https://audiototext.codelove.in/free-gemini-api-key/): How to use your own free Google Gemini API key.
+
+## Supported Language Guides
+- [Tamil Audio to Text](https://audiototext.codelove.in/tamil-audio-to-text/)
+- [Tanglish Audio to Text](https://audiototext.codelove.in/tanglish-audio-to-text/)
+- [Hindi Audio to Text](https://audiototext.codelove.in/hindi-audio-to-text/)
+- [Telugu Audio to Text](https://audiototext.codelove.in/telugu-audio-to-text/)
+- [Kannada Audio to Text](https://audiototext.codelove.in/kannada-audio-to-text/)
+- [Malayalam Audio to Text](https://audiototext.codelove.in/malayalam-audio-to-text/)
+- [English Audio to Text](https://audiototext.codelove.in/english-audio-to-text/)
+
+## CodeLove Network
+- [Audio Translator](https://audiotranslator.codelove.in)
+- [Noise Remover](https://noiseremover.codelove.in)
+- [CodeLove Hub](https://codelove.in)
+- [Video Maker](https://videomaker.codelove.in)
+- [CodeLove Toolkit](https://toolkit.codelove.in)
