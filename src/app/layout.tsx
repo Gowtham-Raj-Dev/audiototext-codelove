@@ -12,6 +12,7 @@ import { Toaster } from "@/components/Toast";
 import { SITE, OG_IMAGE, GA_ID } from "@/lib/site";
 import { siteJsonLd } from "@/lib/seo";
 import { ADSENSE_CLIENT } from "@/lib/adsense";
+import { ADMAVEN_SCRIPT } from "@/lib/admaven";
 
 const body = Inter({ subsets: ["latin"], variable: "--font-body", display: "swap" });
 const tamil = Noto_Sans_Tamil({ subsets: ["tamil"], variable: "--font-tamil", display: "swap", weight: ["400", "500", "600", "700"] });
@@ -67,6 +68,8 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         {/* turns on scroll-reveal animations; without JS everything stays visible */}
         <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('rv')" }} />
         {ADSENSE_CLIENT ? <meta name="google-adsense-account" content={ADSENSE_CLIENT} /> : null}
+        {/* AdMaven Pop + Floater: switch on or off in src/lib/admaven.ts */}
+        {ADMAVEN_SCRIPT ? <script suppressHydrationWarning dangerouslySetInnerHTML={{ __html: ADMAVEN_SCRIPT }} /> : null}
       </head>
       <body className="flex min-h-screen flex-col">
         {GA_ID ? (
