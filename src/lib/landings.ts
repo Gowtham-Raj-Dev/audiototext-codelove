@@ -1,3 +1,5 @@
+import { MORE_LANDINGS } from "@/lib/landings-more";
+
 export type Faq = { q: string; a: string };
 
 export type Landing = {
@@ -356,6 +358,7 @@ export const LANDINGS: Landing[] = [
       { q: "Is it confidential?", a: "Your recording is never sent to us. With the free engine it stays on your device; with Gemini it goes only to Google using your own key." },
     ],
   },
+  ...MORE_LANDINGS,
 ];
 
 export const getLanding = (slug: string) => {

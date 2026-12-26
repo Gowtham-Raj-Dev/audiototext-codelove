@@ -6,9 +6,10 @@ import { JsonLd } from "@/components/JsonLd";
 import { pageMeta, toolJsonLd } from "@/lib/seo";
 import { SITE } from "@/lib/site";
 import { HOME_FAQS } from "@/lib/home";
+import { LANDINGS } from "@/lib/landings";
 
 export const metadata: Metadata = pageMeta({
-  title: "Audio to Text Free: Audio & Video to Text Online, Any Language",
+  title: "Audio to Text Converter – Free Online | CodeLove",
   description: SITE.description,
   path: "/",
   absoluteTitle: true,
@@ -53,6 +54,20 @@ export default function Home() {
             },
           ]}
         />
+        <section className="pb-6">
+          <div className="grid gap-x-12 gap-y-6 border-t border-[color:var(--ink)] pt-5 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)]">
+            <h2 className="text-[30px] leading-tight sm:text-[36px]">Popular uses</h2>
+            <ul className="index-links grid grid-cols-1 gap-x-8 sm:grid-cols-2">
+              {LANDINGS.filter((l) => l.kind === "use").map((l) => (
+                <li key={l.slug} className="border-b border-[color:var(--border)]">
+                  <a href={`/${l.slug}/`} className="block py-2.5 text-[14px] font-medium transition-colors">
+                    {l.menu}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
         <FaqSection faqs={HOME_FAQS} />
         <SisterCta />
       </div>
