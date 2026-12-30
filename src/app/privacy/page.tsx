@@ -6,7 +6,7 @@ export const metadata: Metadata = pageMeta({ title: "Privacy Policy", descriptio
 
 export default function Page() {
   return (
-    <SimplePage eyebrow="Legal" title="Privacy Policy" intro="Last updated: 7 December 2026">
+    <SimplePage eyebrow="Legal" title="Privacy Policy" intro="Last updated: 30 December 2026">
       <h2>Your files</h2>
       <p>
         We do not run an upload server. Audio and video files you choose are read by your own browser. With the <strong>Free engine</strong>, the file and the text never leave your device. With the <strong>Gemini engine</strong>, the sound (not the picture of a video) is sent in parts directly from your browser to Google&apos;s Gemini API using your own API key; we never receive it. Google handles that data under its own terms:{" "}
@@ -27,8 +27,10 @@ export default function Page() {
         </a>
         .
       </p>
+      <h2>Contact messages</h2>
+      <p>If you send a message from the contact page, we store your name, email address and message in Google Firebase so we can read it and reply. We use it only for that. To have a message deleted, email us.</p>
       <h2>Children</h2>
-      <p>The site is not directed at children under 13 and collects no personal information from anyone.</p>
+      <p>The site is not directed at children under 13 and does not knowingly collect their personal information.</p>
       <h2>Contact</h2>
       <p>
         Questions about privacy: <a href="mailto:gowtham@codelove.in">gowtham@codelove.in</a>.
