@@ -4,6 +4,8 @@ const isProd = process.env.NODE_ENV === "production";
 
 const nextConfig = {
   output: "export",
+  // INSIDE_BASE_PATH is set only by codelove-parent-domain/scripts/build-inside.mjs, for the copy at codelove.in/products/audiototext/.
+  basePath: process.env.INSIDE_BASE_PATH || undefined,
   reactStrictMode: true,
   trailingSlash: true,
   images: { unoptimized: true },
